@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Wallet files (CRITICAL - never commit)
+*.json
+!package.json
+!tsconfig.json
+*.key
+*.pem
+wallet*.json
+keypair*.json
+
+# Logs
+*.log
+logs/*.jsonl
+logs/*.json
+
+# Coverage
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+tmp/
+temp/
+*.tmp

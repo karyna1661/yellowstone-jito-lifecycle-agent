@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "example": false,
+  "description": "Machine-readable Shared Execution Context summary for the Yellowstone Jito Lifecycle Agent bounty repo.",
+  "active_phase_file": "docs/specs/phase-3.md",
+  "active_phase_status": "Verified",
+  "sec_core_files": [
+    "docs/BUILD_CONTEXT.md",
+    "docs/PHASE_RULES.md",
+    "docs/NEXT_STEPS.md",
+    "docs/TASK_BOARD.md",
+    "docs/DEV_RULES.md"
+  ],
+  "sec_companion_files": [
+    "docs/DEFINITION_OF_DONE.md",
+    "docs/ORCHESTRATION_PROTOCOL.md",
+    "docs/PUBLIC_BOUNDARY.md",
+    "docs/plans/hackathon-adapter/README.md"
+  ],
+  "metadata": {
+    "status": "active",
+    "last_updated": "2026-06-07",
+    "owner": "repo maintainer",
+    "reviewed_by": "pending",
+    "source_of_truth": "PROJECT_BRIEF.md, PROJECT_UPGRADE_PIPELINE.md, docs/specs/phase-2.md"
+  },
+  "current_goal": "Implement Task 07 as a bounded agent decision loop that reasons over lifecycle receipts and network evidence to produce observable state transitions.",
+  "current_public_strategy": "Build a policy-gated Yellowstone/Jito execution adapter and proof surface, not the full private upstream product or protocol.",
+  "public_boundary": {
+    "allowed": [
+      "generic transaction intent",
+      "expected memo/reference",
+      "Jito bundle submission",
+      "Yellowstone/Geyser lifecycle observation",
+      "failure classification",
+      "agent execution strategy"
+    ],
+    "blocked": [
+      "private authorization models",
+      "private eligibility tokens",
+      "private decision protocols",
+      "product-specific replay or market semantics",
+      "proprietary reconciliation schemas",
+      "proof scoring or trust graph logic"
+    ]
+  },
+  "consistency_expectations": {
+    "active_phase_must_match_build_context": true,
+    "phase_rules_must_match_current_phase": true,
+    "next_steps_must_match_task_board": true,
+    "ownership_must_be_clear_for_in_progress_tasks": true,
+    "private_terms_must_not_enter_public_scope": true
+  },
+  "phase_1_actuator_invariant": {
+    "allowed": [
+      "submit one Jito bundle attempt",
+      "attach precomputed tip value",
+      "return raw provider metadata",
+      "reject invalid preconditions without adapting"
+    ],
+    "blocked": [
+      "observation imports in execution code",
+      "agent imports in execution code",
+      "internal retry strategy",
+      "tip mutation after execution begins",
+      "failure classification inside execution",
+      "leader or congestion inference inside execution"
+    ]
+  },
+  "phase_2_agent_invariant": {
+    "allowed": [
+      "classify network state from injected evidence",
+      "produce decisions with stable decisionId",
+      "record state transitions with previous and next state",
+      "emit observation, interpretation, decision, reason, outcome, reflection"
+    ],
+    "blocked": [
+      "private decision protocol terms",
+      "bypassing policy constraints",
+      "decisions without evidence",
+      "opaque or unauditable decisions",
+      "autonomous retry without policy bounds"
+    ]
+  }
+}
